@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>의약품 안전 복용 가이드 | 약물 병용 금기 및 부작용 분석</title>
+    <meta name="description" content="고등학교 3학년 수행평가 프로젝트: 약물 병용 금기 조합을 분석하고 부작용 및 대체 의약품을 제공하는 프로그램입니다.">
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for medical icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 상단 헤더 영역 -->
+        <header class="app-header">
+            <div class="logo-wrapper">
+                <i class="fa-solid fa-heart-pulse medical-logo"></i>
+            </div>
+            <h1 id="appTitle">의약품 안전 복용 가이드</h1>
+            <p class="app-subtitle">동시 복용 시 위험할 수 있는 약물 조합을 분석하고 안전한 대체 의약품을 안내해 드립니다.</p>
+        </header>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="app-main">
+            <!-- 약물 입력 카드 -->
+            <section class="card input-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-pills card-icon"></i>
+                    <h2>복용 약물 입력</h2>
+                </div>
+                
+                <form id="analysisForm" onsubmit="event.preventDefault();">
+                    <div class="input-grid">
+                        <!-- 약물 1 입력 -->
+                        <div class="input-group">
+                            <label for="drug1Input">
+                                <span class="badge">약물 1</span>
+                                복용 약물 입력
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                                <input type="text" id="drug1Input" list="drugDatalist" placeholder="약물 제품명 또는 성분명 선택/입력" autocomplete="off">
+                                <button type="button" class="clear-btn" id="clearDrug1" aria-label="입력 초기화"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- 교차 아이콘 (비주얼 요소) -->
+                        <div class="connector-icon">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+
+                        <!-- 약물 2 입력 -->
+                        <div class="input-group">
+                            <label for="drug2Input">
+                                <span class="badge">약물 2</span>
+                                복용 약물 입력
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                                <input type="text" id="drug2Input" list="drugDatalist" placeholder="약물 제품명 또는 성분명 선택/입력" autocomplete="off">
+                                <button type="button" class="clear-btn" id="clearDrug2" aria-label="입력 초기화"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 자동완성을 위한 datalist 정의 -->
+                    <datalist id="drugDatalist">
+                        <option value="타이레놀 (성분: 아세트아미노펜)">
+                        <option value="아스피린 (성분: 아스피린)">
+                        <option value="케토톱 (성분: 케토프로펜)">
+                        <option value="이지엔6 (성분: 이부프로펜)">
+                        <option value="비아그라 (성분: 실데나필)">
+                        <option value="니트로글리세린 설하정 (성분: 니트로글리세린)">
+                        <option value="에리스로마이신 (성분: 에리스로마이신)">
+                        <option value="심바스타틴 (성분: 심바스타틴)">
+                        <option value="아지스로마이신 (성분: 아지스로마이신)">
+                        <option value="종합감기약 (성분: 종합감기약)">
+                        <option value="비염약 (성분: 항히스타민제)">
+                        <option value="오메가3 영양제 (성분: 오메가3)">
+                        <option value="겔포스 (성분: 제산제)">
+                        <option value="항생제 (성분: 항생제)">
+                        <option value="고혈압약 (성분: 고혈압약)">
+                        <option value="칼슘 영양제 (성분: 칼슘)">
+                        <option value="피임약 (성분: 피임약)">
+                    </datalist>
+
+                    <!-- 간편 선택(퀵 태그) 영역 -->
+                    <div class="quick-select-section">
+                        <span class="quick-title"><i class="fa-solid fa-lightbulb"></i> 수행평가 테스트용 추천 제품 조합:</span>
+                        <div class="quick-tags-container">
+                            <button type="button" class="tag-pair" data-d1="케토톱 (성분: 케토프로펜)" data-d2="아스피린 (성분: 아스피린)">
+                                케토톱 + 아스피린
+                            </button>
+                            <button type="button" class="tag-pair" data-d1="에리스로마이신 (성분: 에리스로마이신)" data-d2="심바스타틴 (성분: 심바스타틴)">
+                                에리스로마이신 + 심바스타틴
+                            </button>
+                            <button type="button" class="tag-pair" data-d1="비아그라 (성분: 실데나필)" data-d2="니트로글리세린 설하정 (성분: 니트로글리세린)">
+                                비아그라 + 니트로글리세린 설하정
+                            </button>
+                            <button type="button" class="tag-pair" data-d1="종합감기약 (성분: 종합감기약)" data-d2="타이레놀 (성분: 아세트아미노펜)">
+                                종합감기약 + 타이레놀
+                            </button>
+                            <button type="button" class="tag-pair" data-d1="아스피린 (성분: 아스피린)" data-d2="오메가3 영양제 (성분: 오메가3)">
+                                아스피린 + 오메가3
+                            </button>
+                            <button type="button" class="tag-pair" data-d1="겔포스 (성분: 제산제)" data-d2="항생제 (성분: 항생제)">
+                                겔포스 + 항생제
+                            </button>
+                            <button type="button" class="tag-pair" data-d1="이지엔6 (성분: 이부프로펜)" data-d2="아스피린 (성분: 아스피린)">
+                                이지엔6 + 아스피린
+                            </button>
+                            <button type="button" class="tag-pair" data-d1="종합감기약 (성분: 종합감기약)" data-d2="비염약 (성분: 항히스타민제)">
+                                종합감기약 + 비염약
+                            </button>
+                            <button type="button" class="tag-pair" data-d1="고혈압약 (성분: 고혈압약)" data-d2="칼슘 영양제 (성분: 칼슘)">
+                                고혈압약 + 칼슘 영양제
+                            </button>
+                            <button type="button" class="tag-pair" data-d1="피임약 (성분: 피임약)" data-d2="항생제 (성분: 항생제)">
+                                피임약 + 항생제
+                            </button>
+                            <button type="button" class="tag-pair" data-d1="타이레놀 (성분: 아세트아미노펜)" data-d2="아스피린 (성분: 아스피린)">
+                                타이레놀 + 아스피린 (안전)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 분석 실행 버튼 -->
+                    <button type="button" id="analyzeBtn" class="btn btn-primary">
+                        <i class="fa-solid fa-stethoscope"></i> 부작용 분석하기
+                    </button>
+                </form>
+            </section>
+
+            <!-- 분석 결과 영역 (기본 상태는 대기/안내) -->
+            <section id="resultSection" class="card result-card state-empty">
+                <!-- 결과 내부 내용이 JS를 통해 렌더링되거나 전환됨 -->
+                <div id="resultPlaceholder" class="result-placeholder">
+                    <i class="fa-solid fa-circle-info info-icon"></i>
+                    <p>위의 입력창에 복용할 약물 두 가지를 입력하거나,<br><strong>추천 조합 버튼</strong>을 눌러 분석을 실행해 보세요.</p>
+                </div>
+
+                <div id="resultContent" class="result-content hidden">
+                    <!-- 헤더 및 요약 -->
+                    <div class="result-status-header">
+                        <div class="status-badge" id="statusBadge">
+                            <i id="statusIcon" class="fa-solid"></i>
+                            <span id="statusText"></span>
+                        </div>
+                        <h3 id="resultPairTitle">약물 조합 분석 결과</h3>
+                    </div>
+
+                    <!-- 상세 내용 -->
+                    <div class="result-details-body">
+                        <!-- 위험 및 부작용 내용 -->
+                        <div class="detail-block danger-block">
+                            <h4 class="block-title"><i class="fa-solid fa-triangle-exclamation"></i> 부작용 및 위험성</h4>
+                            <p id="dangerDetailText" class="detail-text"></p>
+                        </div>
+
+                        <!-- 대체 약물 정보 -->
+                        <div class="detail-block alt-block">
+                            <h4 class="block-title"><i class="fa-solid fa-shield-halved"></i> 권장 대체 약물 및 조치</h4>
+                            <p id="alternativeText" class="detail-text"></p>
+                        </div>
+                    </div>
+
+                    <!-- 의학 책임 면책 문구 -->
+                    <div class="disclaimer-block">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>본 분석 결과는 데이터베이스에 등록된 제한된 정보 기준이며, 실제 복용 시에는 반드시 의사나 약사 등 의료 전문가의 진단을 따르십시오.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 하단 푸터 영역 -->
+        <footer class="app-footer">
+            <p>© 2026 의약품 안전 복용 가이드 - 고등학교 3학년 수행평가 프로젝트</p>
+            <p class="school-info">본 프로그램은 교육 및 연구 목적으로 제작되었습니다.</p>
+        </footer>
+    </div>
+
+    <!-- JS 연결 -->
+    <script src="app.js"></script>
+</body>
+</html>
